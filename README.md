@@ -12,35 +12,50 @@ Play Balatro sound effects on every keystroke. A cross-platform (macOS & Windows
 - **Setup wizard** — auto-detects your Balatro installation and sets up sound files
 - **Startup option** — optionally launch at login
 
+## Download
+
+Grab the latest release for your platform — no Python installation needed:
+
+- **macOS**: [BalatroKeySFX-macOS.dmg](https://github.com/ForkBomb20/balatro-keys-sfx/releases/latest)
+- **Windows**: [BalatroKeySFX-Windows.zip](https://github.com/ForkBomb20/balatro-keys-sfx/releases/latest)
+
+### Quick Start
+
+1. Download and open the app for your platform
+2. The setup wizard will find your Balatro installation and set up the sound files
+3. The app appears as a colored circle in your menu bar (macOS) or system tray (Windows)
+4. Start typing — every keystroke plays a Balatro sound effect
+5. Right-click the tray icon for Settings, Mute, or Quit
+
+### macOS Note
+
+On first launch, macOS will ask you to grant **Input Monitoring** permission. Go to **System Settings > Privacy & Security > Input Monitoring** and enable it for Balatro KeySFX. You may need to restart the app after granting permission.
+
 ## Requirements
 
-- Python 3.10+
-- A copy of [Balatro](https://www.playbalatro.com/) (sound files are not included — they are copyrighted)
+- A copy of [Balatro](https://www.playbalatro.com/) installed via Steam (sound files are copyrighted and not included)
 
-## Installation
+## Development
+
+If you want to run from source instead of using the pre-built app:
 
 ```bash
 git clone https://github.com/ForkBomb20/balatro-keys-sfx.git
 cd balatro-keys-sfx
 pip install -r requirements.txt
-```
-
-## Usage
-
-```bash
 python -m balatro_keysfx
 ```
 
-On first run, the setup wizard will help you locate your Balatro installation and set up the sound files.
+Requires Python 3.10+ with tkinter.
 
-After setup, the app runs as a system tray icon:
-- **Green circle** = active
-- **Red circle** = muted
-- Right-click for menu: Settings, Mute/Unmute, Quit
+### Building Locally
 
-### macOS Note
+```bash
+pip install pyinstaller
+pyinstaller balatro_keysfx.spec
+```
 
-macOS requires **Input Monitoring** permission for the terminal or app running this script. Go to **System Settings > Privacy & Security > Input Monitoring** and add your terminal app.
+The built app will be in `dist/`.
 
 ## Sound Mappings (Default)
 
@@ -54,6 +69,8 @@ macOS requires **Input Monitoring** permission for the terminal or app running t
 | Modifiers (shift/cmd/ctrl) | foil & polychrome |
 | Other keys | multhit & glass |
 
+All mappings are customizable through the Settings UI.
+
 ## Legal
 
-This project does **not** include any Balatro game assets. Sound files are copyrighted by [LocalThunk](https://www.playbalatro.com/). You must own a copy of Balatro and extract the sound files yourself. The setup wizard automates this from your local installation.
+This project does **not** include any Balatro game assets. Sound files are copyrighted by [LocalThunk](https://www.playbalatro.com/). You must own a copy of Balatro and the setup wizard copies sound files from your local installation.

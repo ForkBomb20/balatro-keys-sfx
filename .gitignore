@@ -4,6 +4,7 @@ __pycache__/
 *.egg-info/
 dist/
 build/
+dmg_contents/
 .eggs/
 
 # User config and sound files (copyrighted assets — not distributed)

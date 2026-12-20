@@ -1,0 +1,90 @@
+name: Build Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  build-macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+
+      - name: Install dependencies
+        run: |
+          pip install -r requirements.txt
+          pip install pyinstaller
+
+      - name: Build app bundle
+        run: pyinstaller balatro_keysfx.spec
+
+      - name: Create DMG
+        run: |
+          mkdir -p dmg_contents
+          cp -R dist/BalatroKeySFX.app dmg_contents/
+          hdiutil create -volname "Balatro KeySFX" -srcfolder dmg_contents -ov -format UDZO dist/BalatroKeySFX-macOS.dmg
+
+      - name: Upload macOS artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: BalatroKeySFX-macOS
+          path: dist/BalatroKeySFX-macOS.dmg
+
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+
+      - name: Install dependencies
+        run: |
+          pip install -r requirements.txt
+          pip install pyinstaller
+
+      - name: Build executable
+        run: pyinstaller balatro_keysfx.spec
+
+      - name: Create zip
+        run: |
+          Compress-Archive -Path dist/BalatroKeySFX.exe -DestinationPath dist/BalatroKeySFX-Windows.zip
+
+      - name: Upload Windows artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: BalatroKeySFX-Windows
+          path: dist/BalatroKeySFX-Windows.zip
+
+  release:
+    needs: [build-macos, build-windows]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download macOS artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: BalatroKeySFX-macOS
+          path: artifacts
+
+      - name: Download Windows artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: BalatroKeySFX-Windows
+          path: artifacts
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            artifacts/BalatroKeySFX-macOS.dmg
+            artifacts/BalatroKeySFX-Windows.zip
+          generate_release_notes: true
