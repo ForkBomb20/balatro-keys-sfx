@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.backends._legacy:_Backend"
+
+[project]
+name = "balatro-keysfx"
+version = "1.0.0"
+description = "Play Balatro sound effects on every keystroke"
+requires-python = ">=3.10"
+dependencies = [
+    "pynput",
+    "pygame",
+    "pystray",
+    "Pillow",
+    "pyyaml",
+]
+
+[project.scripts]
+balatro-keysfx = "balatro_keysfx.app:main"

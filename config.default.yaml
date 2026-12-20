@@ -1,0 +1,39 @@
+sounds_dir: ~/Desktop/Balatro_Extracted/good_sounds
+
+volume_min: 0.3
+volume_max: 0.6
+
+# Hotkey to toggle mute. Uses cmd on macOS, ctrl on Windows automatically.
+mute_hotkey: cmd+shift+m
+
+mappings:
+  typing:
+    - chips1.ogg
+    - chips2.ogg
+  numbers:
+    - voice1.ogg
+    - voice2.ogg
+    - voice3.ogg
+    - voice4.ogg
+    - voice5.ogg
+    - voice6.ogg
+    - voice7.ogg
+    - voice8.ogg
+    - voice9.ogg
+    - voice10.ogg
+    - voice11.ogg
+  space:
+    - coin1.ogg
+    - coin2.ogg
+    - coin3.ogg
+  enter:
+    - tarot1.ogg
+  backspace:
+    - glass6.ogg
+  modifier:
+    - foil2.ogg
+    - polychrome1.ogg
+  special:
+    - multhit1.ogg
+    - multhit2.ogg
+    - glass6.ogg
