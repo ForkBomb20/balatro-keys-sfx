@@ -21,11 +21,13 @@ def _make_icon(muted: bool) -> Image.Image:
 
 
 class TrayApp:
-    def __init__(self, on_toggle_mute: Callable[[], bool],
+    def __init__(self, on_toggle_mute: Callable[[], None],
                  on_quit: Callable[[], None],
+                 on_settings: Callable[[], None],
                  is_muted: Callable[[], bool]):
         self._on_toggle_mute = on_toggle_mute
         self._on_quit = on_quit
+        self._on_settings = on_settings
         self._is_muted = is_muted
         self._icon: pystray.Icon | None = None
 
@@ -37,12 +39,17 @@ class TrayApp:
                 lambda _: "Unmute" if self._is_muted() else "Mute",
                 self._toggle,
             ),
+            pystray.MenuItem("Settings...", self._open_settings),
+            pystray.Menu.SEPARATOR,
             pystray.MenuItem("Quit", self._quit),
         )
 
     def _toggle(self, icon, item):
         self._on_toggle_mute()
         icon.icon = _make_icon(self._is_muted())
+
+    def _open_settings(self, icon, item):
+        self._on_settings()
 
     def _quit(self, icon, item):
         icon.stop()

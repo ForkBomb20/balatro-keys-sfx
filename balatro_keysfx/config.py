@@ -1,25 +1,14 @@
+"""Config — now profile-based. This module bridges the old Config interface
+with the new profile system so the sound engine and key listener don't change."""
+
 import platform
-import sys
 from pathlib import Path
 
-import yaml
-
-_PROJECT_ROOT = Path(__file__).resolve().parent.parent
-_DEFAULT_CONFIG = _PROJECT_ROOT / "config.default.yaml"
-_USER_CONFIG = _PROJECT_ROOT / "config.yaml"
+from .finder import get_sounds_dir
+from .profiles import Profile, load_active_profile
 
 
-def _deep_merge(base: dict, override: dict) -> dict:
-    merged = base.copy()
-    for key, value in override.items():
-        if key in merged and isinstance(merged[key], dict) and isinstance(value, dict):
-            merged[key] = _deep_merge(merged[key], value)
-        else:
-            merged[key] = value
-    return merged
-
-
-def _parse_hotkey(raw: str) -> set[str]:
+def parse_hotkey(raw: str) -> set[str]:
     parts = {p.strip().lower() for p in raw.split("+")}
     is_mac = platform.system() == "Darwin"
     normalized = set()
@@ -34,19 +23,15 @@ def _parse_hotkey(raw: str) -> set[str]:
 
 
 class Config:
-    def __init__(self):
-        raw = self._load()
-        self.sounds_dir = Path(raw["sounds_dir"]).expanduser().resolve()
-        self.volume_min = float(raw.get("volume_min", 0.3))
-        self.volume_max = float(raw.get("volume_max", 0.6))
-        self.mute_hotkey = _parse_hotkey(raw.get("mute_hotkey", "cmd+shift+m"))
-        self.mappings: dict[str, list[str]] = raw.get("mappings", {})
+    def __init__(self, profile: Profile | None = None):
+        if profile is None:
+            profile = load_active_profile()
+        self.sounds_dir = get_sounds_dir()
+        self.volume_min = profile.volume_min
+        self.volume_max = profile.volume_max
+        self.mute_hotkey = parse_hotkey(profile.mute_hotkey)
+        self.mappings = profile.mappings
 
-    def _load(self) -> dict:
-        with open(_DEFAULT_CONFIG) as f:
-            base = yaml.safe_load(f)
-        if _USER_CONFIG.exists():
-            with open(_USER_CONFIG) as f:
-                overrides = yaml.safe_load(f) or {}
-            return _deep_merge(base, overrides)
-        return base
+    @classmethod
+    def from_profile(cls, profile: Profile) -> "Config":
+        return cls(profile=profile)
