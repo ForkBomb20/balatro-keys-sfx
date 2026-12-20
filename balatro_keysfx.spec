@@ -6,7 +6,7 @@ import platform
 block_cipher = None
 
 a = Analysis(
-    ['balatro_keysfx/__main__.py'],
+    ['launcher.py'],
     pathex=[],
     binaries=[],
     datas=[
